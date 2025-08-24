@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown menu</title>
+
+     <!-- fontawesom icons -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        *, ::before, ::after {margin: 0; padding: 0; box-sizing: border-box;}
+        label {display: inline-block;}
+        img {vertical-align: bottom;}
+        ul {list-style: none; margin: 0; padding: 0;}
+        a {text-decoration: none;}
+        html {font-size: 15px; font-family: system-ui, sans-serif;}
+        body {background: rgb(143, 202, 98);}
+        button, input[type="submit"] {cursor: pointer; padding: 0;}
+
+        header {background: #2c2222; color: #ccc; display: flex; justify-content: space-between; padding: 0 1rem;}
+        header h3 {line-height: 40px;}
+        nav > ul {display: flex;}
+        nav > ul li {margin-right: 1rem; padding: 10px; cursor: pointer;}
+
+        .drop-btn {position: relative; position: relative;}
+        .drop-btn::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -2px;
+            border: 5px solid;
+            border-color: #ccc transparent transparent transparent;
+
+        }
+        .drop-menu {
+            position: absolute;
+            background: #2c2222;
+            top: 40px;
+            width: 110px;
+            display: none;
+        }
+
+        .drop-menu li {margin: 0 0 4px;}
+        .drop-btn:hover .drop-menu {display: block;}
+        .drop-btn:hover.drop-btn::after {border-color: #a5ae24 transparent transparent transparent;}
+        .drop-menu li:hover {background: #766b76;}
+
+        #menuBar {
+            position: absolute;
+            right: 1rem;
+            line-height: 40px;
+            cursor: pointer;
+            display: none;
+            font-size: 20px;
+        }
+
+        nav.show {
+            display: block;
+            background-color: #333;
+        }
+
+
+        @media screen and (max-width: 767px) {
+
+            #menuBar {display: block;}
+
+            nav {display: none;}
+
+            nav > ul {display: block; text-align: center;}
+            .drop-btn::after {right: 0;}
+            .drop-menu {
+                width: 100%;
+                margin: auto;
+                left: 8px;
+            }
+            .collapse {
+                position: absolute;
+                width: 100%;
+                height: auto;
+                left: 0;
+                top: 40px;
+                background: rgb(128, 99, 99);
+            }
+        }
+
+
+
+    </style> 
+</head>
+
+
+
+<body>
+    <!-- <h1>Hello</h1> -->
+
+    <header>
+        <h3><a href="#" style="color: #ec9fec;">Your Logo</a></h3>
+        <nav class="collapse">
+            <ul>
+                <li>Home</li>
+                <li>News</li>
+                <li class="drop-btn">Explore
+                    <ul class="drop-menu">
+                        <li>Frontend</li>
+                        <li>Backend</li>
+                        <li>Full Stack</li>
+                        <li>MERN</li>
+                    </ul>
+                </li>
+                <li>Abount</li>
+                <li>Contact</li>
+            </ul>
+        </nav>
+        <i class="fa-solid fa-bars" id="menuBar"></i>
+    </header>
+
+    <script>
+        const menuBar = document.getElementById("menuBar");
+        let navBar = document.querySelector(".collapse");
+        menuBar.addEventListener("click", function() {
+            navBar.classList.toggle("show");
+        });
+    </script>
+
+
+    
+</body>
+</html>
